@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Attendance</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='camera.js') }}" defer></script>
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">✓</span>Attendance System</header>
+  <main>
+    <section class="intro">
+      <h1>Attendance System</h1>
+      <p>Register once, then check in using the webcam.</p>
+      <nav aria-label="Attendance actions">
+        <button id="attendance" aria-pressed="true">Mark attendance</button>
+        <button id="register" aria-pressed="false">Register student</button>
+      </nav>
+    </section>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="mode-title">
+        <h2 id="mode-title">Mark attendance</h2>
+        <p id="instructions">Face the camera and check the suggested roll number before confirming.</p>
+        <form id="student" hidden>
+          <label>Student name<input name="name" maxlength="60" required autocomplete="off"></label>
+          <label>Roll number<input name="roll" maxlength="25" pattern="[A-Za-z0-9][A-Za-z0-9\-]{0,24}" required autocomplete="off"></label>
+        </form>
+        <div class="camera">
+          <p id="placeholder">Camera preview</p>
+          <video id="video" autoplay muted playsinline hidden></video>
+          <canvas id="photo" aria-label="Captured photo" hidden></canvas>
+          <span id="match-label" hidden></span>
+          <button id="confirm" hidden>✓ Confirm</button>
+        </div>
+        <div class="controls">
+          <button id="capture" class="primary">Open camera</button>
+          <button id="retake" hidden>Retake</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+      <section class="panel records">
+        <h2>Attendance records</h2>
+        <div class="table-wrap">
+          <table><thead><tr><th>Student</th><th>Roll number</th><th>Date</th><th>Time</th></tr></thead>
+            <tbody id="records">
+              {% for row in records %}
+              <tr><td>{{ row.name }}</td><td>{{ row.roll }}</td><td>{{ row.date }}</td><td>{{ row.time }}</td></tr>
+              {% else %}
+              <tr id="empty"><td colspan="4">No attendance recorded yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
